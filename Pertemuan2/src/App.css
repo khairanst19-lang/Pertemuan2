@@ -1,0 +1,197 @@
+/* --- RESET DASAR --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- CONTAINER UTAMA (Kunci Utama Center) --- */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;    /* Menengahkan konten secara horizontal */
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 20px;
+  background-color: #f8f4ff; /* Background Lilac Pucat */
+}
+
+/* --- HEADER --- */
+.title-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title-section h1 {
+  color: #6d4c41; /* Warna coklat natural */
+  font-size: 2.8rem;
+}
+
+.title-section span {
+  color: #9575cd; /* Aksen Ungu Lilac */
+}
+
+.subtitle {
+  color: #7e57c2;
+  font-style: italic;
+  margin-top: 5px;
+}
+
+/* --- TOMBOL TAMBAH --- */
+.btn-add {
+  background-color: #b39ddb;
+  color: white;
+  border: none;
+  padding: 14px 35px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 50px;
+  box-shadow: 0 4px 15px rgba(179, 157, 219, 0.5);
+  transition: 0.3s ease;
+}
+
+.btn-add:hover {
+  background-color: #9575cd;
+  transform: scale(1.05);
+}
+
+/* --- GRID KARTU (Koleksi Bunga) --- */
+.card-container {
+  display: grid;
+  /* Mengatur kolom otomatis agar kartu tetap rapi di tengah */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  width: 100%;
+  max-width: 1100px; /* Batas lebar agar kartu tidak terlalu renggang */
+  justify-content: center; 
+}
+
+/* --- KARTU INDIVIDUAL --- */
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  border-bottom: 5px solid #d1c4e9;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  text-align: left;
+  transition: 0.3s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(103, 58, 183, 0.15);
+}
+
+.origin-tag {
+  background: #f3e5f5;
+  color: #673ab7;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+.card h2 {
+  color: #5e35b1;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.info-box {
+  font-size: 14px;
+  margin-top: 10px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.info-box strong {
+  color: #9575cd;
+}
+
+/* --- MODAL / POP-UP FORM --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(48, 26, 88, 0.4); /* Overlay gelap transparan */
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center; /* Center horizontal modal */
+  align-items: center;     /* Center vertikal modal */
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  padding: 35px;
+  border-radius: 30px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.modal h3 {
+  color: #673ab7;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #e1d5f2;
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #b39ddb;
+}
+
+/* --- TOMBOL DI DALAM MODAL --- */
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-save {
+  background-color: #b39ddb;
+  color: white;
+  border: none;
+  flex: 2;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-cancel {
+  background-color: #eee;
+  color: #666;
+  flex: 1;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* RESPONSIF UNTUK HP */
+@media (max-width: 600px) {
+  .title-section h1 {
+    font-size: 2rem;
+  }
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+}
